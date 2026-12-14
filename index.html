@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Belajar Digital &amp; CAT Terpadu - SD Negeri 1 Bandung</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk Ikon Profesional -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Menyembunyikan scrollbar horizontal pada menu mobile agar rapi */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white">
+
+    <!-- Navbar / Header Utama -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 md:h-20 gap-3">
+                
+                <!-- Brand / Logo -->
+                <div class="flex items-center justify-between">
+                    <a href="#beranda" class="flex items-center gap-3 group">
+                        <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 p-1 flex items-center justify-center shadow-md shadow-indigo-500/10 group-hover:scale-105 transition-transform overflow-hidden shrink-0">
+                            <img src="https://lh3.googleusercontent.com/d/17S-aGo3fSq1nE-GZ5cRRId-En3uHXnwV" 
+                                 alt="Logo SD Negeri 1 Bandung" 
+                                 class="w-full h-full object-contain rounded-xl"
+                                 onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=17S-aGo3fSq1nE-GZ5cRRId-En3uHXnwV&sz=w256'; this.onerror=function(){this.parentElement.innerHTML='<i class=\'fa-solid fa-graduation-cap text-xl text-indigo-600\'></i>';};">
+                        </div>
+                        <div>
+                            <span class="block text-lg font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 leading-tight">
+                                Portal Edukasi
+                            </span>
+                            <span class="block text-xs font-semibold text-slate-500">
+                                SD Negeri 1 Bandung
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Indikator Status Online (Mobile) -->
+                    <span class="md:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Aktif
+                    </span>
+                </div>
+
+                <!-- Navigasi Tab Utama (Responsif & Penuh Warna) -->
+                <nav aria-label="Menu Utama Portal" class="flex items-center overflow-x-auto pb-1 md:pb-0 gap-2 no-scrollbar">
+                    <!-- Tab Beranda (Aktif) -->
+                    <a href="#beranda" 
+                       class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white shadow-md shadow-slate-900/15 transition-all shrink-0">
+                        <i class="fa-solid fa-house text-amber-400"></i>
+                        <span>Beranda</span>
+                    </a>
+
+                    <!-- Tab Materi -->
+                    <a href="https://murid.kemendikdasmen.go.id/sumber-belajar/materi/interaktif?offset=0&limit=9" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       onclick="showRedirectToast('Membuka Materi Interaktif Kemendikdasmen...')"
+                       class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-blue-700 bg-blue-50 hover:bg-blue-600 hover:text-white border border-blue-200/80 hover:border-blue-600 transition-all duration-200 shadow-sm hover:shadow-blue-500/25 shrink-0 group">
+                        <i class="fa-solid fa-book-open text-blue-600 group-hover:text-white transition-colors"></i>
+                        <span>Materi</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-60"></i>
+                    </a>
+
+                    <!-- Tab LAB -->
+                    <a href="https://murid.kemendikdasmen.go.id/sumber-belajar/materi/lab-maya?offset=0&limit=9" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       onclick="showRedirectToast('Membuka Laboratorium Maya...')"
+                       class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-600 hover:text-white border border-emerald-200/80 hover:border-emerald-600 transition-all duration-200 shadow-sm hover:shadow-emerald-500/25 shrink-0 group">
+                        <i class="fa-solid fa-flask-vial text-emerald-600 group-hover:text-white transition-colors"></i>
+                        <span>LAB</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-60"></i>
+                    </a>
+
+                    <!-- Tab Pembelajaran Interaktif -->
+                    <a href="https://murid.kemendikdasmen.go.id/sumber-belajar/materi/gim-edukasi?offset=0&limit=9" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       onclick="showRedirectToast('Membuka Pembelajaran Interaktif (Gim Edukasi)...')"
+                       class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-purple-700 bg-purple-50 hover:bg-purple-600 hover:text-white border border-purple-200/80 hover:border-purple-600 transition-all duration-200 shadow-sm hover:shadow-purple-500/25 shrink-0 group">
+                        <i class="fa-solid fa-gamepad text-purple-600 group-hover:text-white transition-colors"></i>
+                        <span>Pembelajaran Interaktif</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-60"></i>
+                    </a>
+
+                    <!-- Tab CAT -->
+                    <a href="https://sdensababerseri.github.io/portal-tampilan-perbaikan/" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       onclick="showRedirectToast('Membuka Portal CAT SD Negeri 1 Bandung...')"
+                       class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-orange-700 bg-orange-50 hover:bg-gradient-to-r hover:from-orange-500 hover:to-rose-500 hover:text-white border border-orange-200/80 hover:border-transparent transition-all duration-200 shadow-sm hover:shadow-orange-500/25 shrink-0 group">
+                        <i class="fa-solid fa-laptop-code text-orange-600 group-hover:text-white transition-colors"></i>
+                        <span>CAT</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-60"></i>
+                    </a>
+                </nav>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama Beranda -->
+    <main id="beranda" class="flex-grow">
+        
+        <!-- Hero Section Penuh Warna -->
+        <section class="relative overflow-hidden bg-gradient-to-br from-indigo-950 via-blue-900 to-purple-900 text-white py-14 sm:py-20">
+            <!-- Dekorasi Latar Belakang Abstrak -->
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-cyan-400/20 blur-3xl"></div>
+                <div class="absolute top-1/2 -right-24 w-96 h-96 rounded-full bg-fuchsia-500/20 blur-3xl"></div>
+                <div class="absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-amber-400/15 blur-3xl"></div>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-300 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
+                    <i class="fa-solid fa-school"></i>
+                    <span>SD Negeri 1 Bandung • Pembelajaran Digital &amp; Asesmen Komputer</span>
+                </div>
+                
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                    Selamat Datang di <br class="hidden sm:inline">
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-amber-300 via-emerald-300 to-cyan-300">
+                        Portal Belajar Terpadu
+                    </span>
+                </h1>
+                
+                <p class="max-w-2xl mx-auto text-base sm:text-lg text-blue-100/90 mb-8 leading-relaxed">
+                    Pilih menu tab di atas atau klik kartu layanan di bawah ini untuk langsung mengakses sumber belajar interaktif Kemendikdasmen dan sistem ujian CAT.
+                </p>
+
+                <!-- Tombol Akses Cepat di Hero -->
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                    <a href="#layanan" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-bold text-sm sm:text-base shadow-xl shadow-orange-500/25 transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                        <span>Jelajahi Portal</span>
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                    <a href="https://sdensababerseri.github.io/portal-tampilan-perbaikan/" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       onclick="showRedirectToast('Mengarahkan ke Portal CAT SD Negeri 1 Bandung...')"
+                       class="px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-solid fa-desktop text-amber-300"></i>
+                        <span>Masuk Ujian CAT</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Kartu Portal Utama (4 Menu Utama) -->
+        <section id="layanan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 sm:-mt-12 relative z-10 pb-16">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Kartu 1: Materi -->
+                <a href="https://murid.kemendikdasmen.go.id/sumber-belajar/materi/interaktif?offset=0&limit=9" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   onclick="showRedirectToast('Membuka Materi Interaktif...')"
+                   class="group relative bg-white rounded-3xl p-6 shadow-xl shadow-slate-200/70 border border-slate-100 hover:border-blue-300 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/10 to-cyan-500/20 rounded-bl-full -mr-6 -mt-6 transition-transform group-hover:scale-110"></div>
+                    
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white flex items-center justify-center text-2xl shadow-lg shadow-blue-500/30 mb-5 group-hover:rotate-3 transition-transform">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-600 mb-3">
+                            Kemendikdasmen
+                        </span>
+                        <h2 class="text-xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
+                            Materi
+                        </h2>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Kumpulan bahan ajar digital interaktif untuk memperdalam pemahaman konsep berbagai mata pelajaran.
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-blue-600">
+                        <span>Buka Materi</span>
+                        <span class="w-8 h-8 rounded-full bg-blue-50 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Kartu 2: LAB -->
+                <a href="https://murid.kemendikdasmen.go.id/sumber-belajar/materi/lab-maya?offset=0&limit=9" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   onclick="showRedirectToast('Membuka Laboratorium Maya...')"
+                   class="group relative bg-white rounded-3xl p-6 shadow-xl shadow-slate-200/70 border border-slate-100 hover:border-emerald-300 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-emerald-500/10 to-teal-500/20 rounded-bl-full -mr-6 -mt-6 transition-transform group-hover:scale-110"></div>
+                    
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white flex items-center justify-center text-2xl shadow-lg shadow-emerald-500/30 mb-5 group-hover:rotate-3 transition-transform">
+                            <i class="fa-solid fa-microscope"></i>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 mb-3">
+                            Praktikum Virtual
+                        </span>
+                        <h2 class="text-xl font-extrabold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">
+                            LAB
+                        </h2>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Laboratorium Maya untuk melakukan simulasi praktikum sains dan eksperimen secara aman dan interaktif.
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-emerald-600">
+                        <span>Masuk LAB Maya</span>
+                        <span class="w-8 h-8 rounded-full bg-emerald-50 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Kartu 3: Pembelajaran Interaktif -->
+                <a href="https://murid.kemendikdasmen.go.id/sumber-belajar/materi/gim-edukasi?offset=0&limit=9" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   onclick="showRedirectToast('Membuka Gim Edukasi...')"
+                   class="group relative bg-white rounded-3xl p-6 shadow-xl shadow-slate-200/70 border border-slate-100 hover:border-purple-300 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-purple-500/10 to-fuchsia-500/20 rounded-bl-full -mr-6 -mt-6 transition-transform group-hover:scale-110"></div>
+                    
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-600 to-fuchsia-500 text-white flex items-center justify-center text-2xl shadow-lg shadow-purple-500/30 mb-5 group-hover:rotate-3 transition-transform">
+                            <i class="fa-solid fa-puzzle-piece"></i>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-600 mb-3">
+                            Gim Edukasi
+                        </span>
+                        <h2 class="text-xl font-extrabold text-slate-900 mb-2 group-hover:text-purple-600 transition-colors">
+                            Pembelajaran Interaktif
+                        </h2>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Belajar sambil bermain dengan berbagai permainan edukatif yang seru, menantang, dan melatih logika.
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-purple-600">
+                        <span>Mulai Bermain</span>
+                        <span class="w-8 h-8 rounded-full bg-purple-50 group-hover:bg-purple-600 group-hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Kartu 4: CAT -->
+                <a href="https://sdensababerseri.github.io/portal-tampilan-perbaikan/" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   onclick="showRedirectToast('Membuka Portal CAT SD Negeri 1 Bandung...')"
+                   class="group relative bg-white rounded-3xl p-6 shadow-xl shadow-slate-200/70 border border-slate-100 hover:border-orange-300 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-orange-500/10 to-rose-500/20 rounded-bl-full -mr-6 -mt-6 transition-transform group-hover:scale-110"></div>
+                    
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-rose-500 text-white flex items-center justify-center text-2xl shadow-lg shadow-orange-500/30 mb-5 group-hover:rotate-3 transition-transform">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-orange-600">
+                                Evaluasi &amp; Ujian
+                            </span>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                                Pemeliharaan
+                            </span>
+                        </div>
+                        <h2 class="text-xl font-extrabold text-slate-900 mb-2 group-hover:text-orange-600 transition-colors">
+                            CAT
+                        </h2>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Portal Computer Assisted Test (CAT) SD Negeri 1 Bandung untuk pelaksanaan asesmen dan latihan soal daring.
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-orange-600">
+                        <span>Buka Portal CAT</span>
+                        <span class="w-8 h-8 rounded-full bg-orange-50 group-hover:bg-orange-600 group-hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- Banner Informasi Tambahan -->
+            <div class="mt-12 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4 text-center md:text-left flex-col md:flex-row">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-400/20 border border-amber-400/30 text-amber-300 flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-1">Petunjuk Penggunaan Portal</h3>
+                        <p class="text-sm text-slate-300 max-w-2xl">
+                            Setiap tab menu di bagian atas maupun kartu layanan akan langsung membuka halaman tujuan di tab baru agar Anda tetap dapat kembali ke Beranda dengan mudah.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-semibold px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-emerald-300 shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>Semua Tautan Terhubung</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Profesional -->
+    <footer class="bg-white border-t border-slate-200 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center shadow-sm overflow-hidden shrink-0">
+                    <img src="https://lh3.googleusercontent.com/d/17S-aGo3fSq1nE-GZ5cRRId-En3uHXnwV" 
+                         alt="Logo SD Negeri 1 Bandung" 
+                         class="w-full h-full object-contain rounded-lg"
+                         onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=17S-aGo3fSq1nE-GZ5cRRId-En3uHXnwV&sz=w128'; this.onerror=function(){this.parentElement.innerHTML='<i class=\'fa-solid fa-graduation-cap text-sm text-indigo-600\'></i>';};">
+                </div>
+                <span class="text-sm font-bold text-slate-800">Portal Belajar Digital &amp; CAT — SD Negeri 1 Bandung</span>
+            </div>
+            <p class="text-xs text-slate-500 text-center sm:text-right">
+                &copy; 2026 SD Negeri 1 Bandung. Terintegrasi dengan Sumber Belajar Kemendikdasmen.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Notifikasi Toast saat mengklik tautan -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3">
+            <i class="fa-solid fa-spinner fa-spin text-amber-400"></i>
+            <span id="toast-message" class="text-sm font-medium">Mengarahkan...</span>
+        </div>
+    </div>
+
+    <script>
+        let toastTimeout;
+        function showRedirectToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
